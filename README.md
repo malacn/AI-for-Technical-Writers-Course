@@ -1,1 +1,1 @@
-# ai-for-technical-writers-course
+# AI for Technical Writers Course Assignments
