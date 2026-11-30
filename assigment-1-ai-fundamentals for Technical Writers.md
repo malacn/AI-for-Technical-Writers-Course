@@ -71,3 +71,8 @@ Agentic AI systems, however, operate through multi-step reasoning, feedback loop
 | Collaboration | Usually single-agent | Multi-agent coordination |
 | Adaptability | Limited, requires retraining | Dynamic, adapts to outcomes and environment |
 | Examples | Chatbots, scheduling assistants, document summarizers | Autonomous research assistants, AI operations managers, multi-agent workflow systems |
+
+## Assigments screenshot
+
+- ![Test 1](../images/Test1.jpg)
+- ![Test 2](../images/Test2.jpg)
