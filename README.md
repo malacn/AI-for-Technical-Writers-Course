@@ -22,8 +22,15 @@ Link: [AI Fundamentals for Technical Writers](docs/assigment-1-ai-fundamentals_f
 
 Link: [AI use cases in technical writing workflow](docs/assignment-2-identify-ai-usecases-in-technical-writing-workflow.md)
 
-## Session 3 – Generating a user guide Draft using a PRD
+## Session 3 – Generating a user guide draft using a PRD
 
 Create and fine-tune a prompt to generate a first draft of a user guide.
 
-## Session 4 - Researching about a topic using prompts generative AI models
+## Session 4 - Researching about a topic using prompts and generative AI models
+
+Use the following instructions to complete the assignment: 
+
+1. Write a 1,500-word explanation of the assigned concept using the research question and prompt.
+2. List the sources the model used.
+3. Finalize your source list and explain why you chose each source.
+4. Write a concise, professional first draft.
