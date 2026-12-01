@@ -9,7 +9,7 @@ This portfolio includes all the files and submissions relevant to the AI for Tec
 - Fundamental AI concepts: AI, LLMs, and generative AI.
 - AI agents and agentic AI.
 
-Link: [AI Fundamentals for Technical Writers](docs/assigment-1-ai-fundamentals_for_Technical_Writers.md)
+Link: [Assignment 1](docs/assignment-1-ai-fundamentals_for_technical_writers.md)
 
 ## Session 2 – Identify AI use cases in the technical writing workflow
 
@@ -20,7 +20,7 @@ Link: [AI Fundamentals for Technical Writers](docs/assigment-1-ai-fundamentals_f
 - Release notes
 - API documentation
 
-Link: [AI use cases in technical writing workflow](docs/assignment-2-identify-ai-usecases-in-technical-writing-workflow.md)
+Link: [Assignment 2](docs/assignment-2-identify-ai-use-cases-in-technical-writing-workflow.md)
 
 ## Session 3 – Generating a user guide draft using a PRD
 
@@ -34,3 +34,5 @@ Use the following instructions to complete the assignment:
 2. List the sources the model used.
 3. Finalize your source list and explain why you chose each source.
 4. Write a concise, professional first draft.
+
+Link - [Assignment 4](docs/assignment-4-research-about-a-topic-using-gen-ai-models.md)
