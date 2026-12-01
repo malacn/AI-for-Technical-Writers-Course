@@ -22,9 +22,11 @@ Link: [Assignment 1](docs/assignment-1-ai-fundamentals_for_technical_writers.md)
 
 Link: [Assignment 2](docs/assignment-2-identify-ai-use-cases-in-technical-writing-workflow.md)
 
-## Session 3 – Generating a user guide draft using a PRD
+## Session 3 – Write a prompt to generate a user guide for a given PRD
 
 Create and fine-tune a prompt to generate a first draft of a user guide.
+
+Link - [Prompt for generating user guide](docs/assignment-3-prompt-for-generating-user-guide.md)
 
 ## Session 4 - Researching about a topic using prompts and generative AI models
 
