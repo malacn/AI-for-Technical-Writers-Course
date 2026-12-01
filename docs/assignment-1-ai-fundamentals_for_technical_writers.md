@@ -74,5 +74,5 @@ Agentic AI systems, however, operate through multi-step reasoning, feedback loop
 
 ## Assigments screenshot
 
-- ![Test 1](/images/Test1.jpg)
-- ![Test 2](images/Test2.jpg)
+- ![Test 1](../images/Test1.jpg)
+- ![Test 2](../images/Test2.jpg)
