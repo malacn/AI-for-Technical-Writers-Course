@@ -1,49 +1,62 @@
-# How to Report Content & Stay Safe on BizCircle
+# How to report content and stay safe on BizCircle
 
-*Report harmful content, block members, and understand what happens after a report reaches moderation.*
+To report harmful content on BizCircle, open the post, comment, profile, message, proposal, or file menu and select **Report**, then choose a reason. BizCircle routes every report to a moderation queue with SLA targets and runs automated detection for spam, scams, and harmful content. You can also block members, hide posts, and mute conversations without reporting. BizCircle targets fewer than **2 upheld reports per 1,000 posts**.
 
-**Quick answer:** On BizCircle you can report **posts, comments, profiles, messages, proposals, and files**. Reports enter a moderation queue with SLA targets, and automated detection flags spam, scams, and harmful content. You can also **block** members, **hide** posts, and **mute** conversations without filing a report. BizCircle targets an upheld-report rate of **under 2 per 1,000 posts**.
+## Gather your prerequisites
 
-Reporting and blocking solve different problems, and choosing the wrong one is the most common source of frustration: a report protects the whole community but takes time, while a block protects you instantly but changes nothing for anyone else. The comparison table below is the fastest way to pick the right tool.
+Meet the following conditions before you report content. When you have these ready, you submit an accurate report and avoid delays in review.
 
-## Who can report content on BizCircle?
-
-Any verified member can report content on every surface: feed posts, comments, profiles, messages, proposals, and shared files. You do not need to be connected to the person whose content you are reporting. This guide applies to BizCircle v1.0+ on web, iOS, and Android.
-
-## What you need before reporting content on BizCircle
-
-- A **Verified** BizCircle account.
+- A **Verified** BizCircle account, because pending accounts cannot report.
 - Awareness that false or abusive reports may affect your account standing.
-- The content itself visible on screen, so you can select the correct reason and add detail.
+- The content visible on screen, because BizCircle asks you to select a reason and add detail.
 
-## How to report BizCircle content
+## Report content
 
-1. Open the item → **More** (⋯) → **Report**.
+You report content when it violates BizCircle policies and you want moderators to review it. Complete the following steps to submit a report.
+
+> **Note:** BizCircle runs automated detection for spam, scams, and harmful content, and it sends low-confidence items to human review.
+
+1. Open the item and select **More** (⋯), then select **Report**.
+
 2. Select a reason: spam, scam, harassment, harmful content, impersonation, or other.
-3. Add details if prompted.
-4. Select **Submit report**. You'll see a confirmation and can track status under **Settings → My reports**.
 
-> **Note:** Automated detection flags spam, scams, and harmful content. Low-confidence items go to human review.
+3. Add details if BizCircle prompts you.
 
-## How to block a BizCircle member
+4. Select **Submit report**.
 
-1. Open the member's profile → **More** (⋯) → **Block**.
-2. A blocked member cannot view your profile, send requests, or message you.
-3. Manage blocks under **Settings → Blocked**.
+After you submit, BizCircle shows a confirmation and you can track the outcome under **Settings → My reports**.
 
-## How to hide posts or mute conversations without reporting
+## Block a member
 
-- **Hide a post:** Post menu → **Hide post**. The post is removed from your feed.
-- **Not interested:** Post menu → **Not interested**. Improves feed recommendations.
-- **Mute a conversation:** Messaging → conversation menu → **Mute**.
+You block a member when you want to stop contact immediately without waiting for moderation. Complete the following steps to block a member.
 
-## What happens after you report content on BizCircle?
+> **Tip:** Blocking takes effect instantly, so block first and report second when an active harassment thread needs immediate action.
 
-1. The report enters the moderation queue with an SLA target.
-2. Moderators may warn, suspend, or ban the account, or remove the content.
-3. You are notified of the outcome where policy allows.
+1. Open the member's profile and select **More** (⋯), then select **Block**.
 
-## BizCircle report vs. block vs. hide
+2. Manage your blocks under **Settings → Blocked**.
+
+After you block, the member cannot view your profile, send requests, or message you.
+
+## Hide posts or mute conversations without reporting
+
+You hide posts and mute conversations when you want to reduce noise without involving moderators. Use the following options to control what appears in your feed and inbox.
+
+- **Hide a post:** Open the post menu and select **Hide post**. The post is removed from your feed.
+- **Not interested:** Open the post menu and select **Not interested**. BizCircle improves your feed recommendations.
+- **Mute a conversation:** Open the messaging conversation menu and select **Mute**.
+
+After you hide or mute, the content no longer appears for you, but it remains visible to everyone else.
+
+## Understand what happens after you report content
+
+BizCircle sends every report to a moderation queue that has SLA targets. Moderators may warn, suspend, or ban the account, or remove the content. BizCircle notifies you of the outcome where policy allows, and you can track status under **Settings → My reports**.
+
+> **Important:** The reported member is not told who filed the report. BizCircle keeps reporter identity confidential to protect reporters from retaliation.
+
+## Compare reporting, blocking, hiding, and muting
+
+The following table shows what each safety action does. Use it to choose the right tool for the situation.
 
 | Action | Hides content | Notifies moderators | Sender notified | Reversible |
 |---|---|---|---|---|
@@ -52,33 +65,25 @@ Any verified member can report content on every surface: feed posts, comments, p
 | Hide post | Yes (for you only) | No | No | Yes |
 | Mute | Yes (for you only) | No | No | Yes |
 
-## Troubleshooting BizCircle reports and blocking
+## Troubleshoot reports and blocking
+
+The following table lists common reporting problems and their solutions. Review the relevant row if a report or block does not behave as expected.
 
 | Problem | Solution |
 |---|---|
-| Can't find the Report option | Some surfaces (e.g., your own content) do not show Report. Use **Contact us** for account-level issues. |
+| Can't find the **Report** option | Some surfaces, such as your own content, do not show **Report**. Use **Contact us** for account-level issues. |
 | Reported content still visible | Moderation may take time. Block the member to hide their content immediately. |
 | Report status unchanged | Check **Settings → My reports**; SLA targets vary by reason. |
 | Blocked member created a new account | Report the new account and note the evasion in the report details. |
 
-## BizCircle safety and reporting FAQs
+## Frequently asked questions
+
+The following answers cover edge cases not addressed in the procedures above. Review these before contacting support.
 
 <details>
-<summary>What can I report on BizCircle?</summary>
+<summary>Can I report a member I am not connected to on BizCircle?</summary>
 
-You can report posts, comments, profiles, messages, proposals, and shared files. Reasons include spam, scam, harassment, harmful content, impersonation, and other. Each surface routes to the same moderation queue, but the reason list and SLA target can differ by content type — for example, scam reports typically get faster review than "other."
-</details>
-
-<details>
-<summary>Does the person I report know it was me?</summary>
-
-No. The reported member is not told who filed the report. This confidentiality is deliberate: it protects reporters from retaliation and keeps reporting rates high. Moderators see the report and the reporter's identity, but the reported party sees only that a report was filed and its outcome.
-</details>
-
-<details>
-<summary>How fast does BizCircle review reports?</summary>
-
-Reports enter a moderation queue with SLA targets that vary by reason. You can track status under **Settings → My reports**. If immediate action matters — for example, an active harassment thread — block the member first, then report; blocking takes effect instantly while the report works through review.
+Yes. BizCircle lets any verified member report content on every surface, and you do not need to be connected to the person whose content you report. This openness matters because harmful content often reaches people outside the author's network through public posts, Business Pages, or shared links.
 </details>
 
 <details>
@@ -88,12 +93,14 @@ Report the new account and note the evasion in the report details. Blocking the 
 </details>
 
 <details>
-<summary>What is BizCircle's target spam and abuse rate?</summary>
+<summary>Why is BizCircle's spam target based on upheld reports rather than raw reports?</summary>
 
-BizCircle targets **fewer than 2 upheld reports per 1,000 posts**. The metric is upheld reports, not raw reports, because raw volume can be inflated by false or malicious reports. If the target is missed for a sustained period, Trust & Safety reviews detection thresholds and moderator capacity.
+BizCircle targets **fewer than 2 upheld reports per 1,000 posts** because raw report volume can be inflated by false or malicious reports. Upheld reports measure confirmed abuse after review, which gives a more reliable signal of whether detection thresholds and moderator capacity are working. When BizCircle misses the target for a sustained period, Trust & Safety reviews both.
 </details>
 
-## Related BizCircle trust and safety articles
+## Related articles
+
+The following articles help you manage your network and communication after you report or block a member.
 
 - [Connect with other members and manage connection requests](connect-manage-connection-requests.md)
 - [Use messaging and manage message requests](messaging-message-requests.md)

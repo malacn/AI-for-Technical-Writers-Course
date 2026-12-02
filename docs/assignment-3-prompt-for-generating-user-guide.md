@@ -1,8 +1,4 @@
-Below is the fully updated prompt. It retains every refinement from the previous version and adds a dedicated **Hallucination prevention rules** section plus expanded **SEO, AEO, and GEO rules**.
-
----
-
-# Updated prompt: BizCircle user guide
+# Promopt for Generating BizCircle user guide
 
 **Role:** Senior Technical Writer and Information Architect.
 
