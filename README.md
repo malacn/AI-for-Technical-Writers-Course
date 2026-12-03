@@ -56,14 +56,14 @@ Use the following instructions to complete the assignment:
 
 ### Assignment tasks
 
-- [BizCircle Release Notes v1.0](</docs/BizCircle Knowledgebase/bizcircle-v1-0-release-notes-professional-network-for-business-owners.md>) — Release notes for the first public launch with only P0 features.
-- [How to verify your business on BizCircle](</docs/BizCircle Knowledgebase/verify-business-account.md>) — Account creation and business verification for the first P0 feature group.
-- [Set up your BizCircle profile and Business Page](</docs/BizCircle Knowledgebase/setup-profile-business-page.md>) — Member profile and Business Page setup.
-- [BizCircle Connections: Send, Accept & Manage Requests](</docs/BizCircle Knowledgebase/connect-manage-connection-requests.md>) — Connections, following, blocking, and reporting.
-- [Create a BizCircle post and control who can comment](</docs/BizCircle Knowledgebase/create-post-comment-permissions.md>) — Posts, feed, audience settings, and comment permissions.
-- [Send messages and manage requests on BizCircle](</docs/BizCircle Knowledgebase/messaging-message-requests.md>) — One-to-one and group messaging, message requests, and conversation controls.
-- [How to report content and stay safe on BizCircle](</docs/BizCircle Knowledgebase/report-content-safety.md>) — Reporting, blocking, hiding, muting, and moderation outcomes.
-- [How to send and respond to proposals on BizCircle](</docs/BizCircle Knowledgebase/send-respond-proposals.md>) — Structured proposals, counter-proposals, and rate limits.
+- [BizCircle Release Notes v1.0](docs/BizCircle%20Knowledgebase/bizcircle-v1-0-release-notes-professional-network-for-business-owners.md) — Release notes for the first public launch with only P0 features.
+- [How to verify your business on BizCircle](docs/BizCircle%20Knowledgebase/verify-business-account.md) — Account creation and business verification for the first P0 feature group.
+- [Set up your BizCircle profile and Business Page](docs/BizCircle%20Knowledgebase/setup-profile-business-page.md) — Member profile and Business Page setup.
+- [BizCircle Connections: Send, Accept & Manage Requests](docs/BizCircle%20Knowledgebase/connect-manage-connection-requests.md) — Connections, following, blocking, and reporting.
+- [Create a BizCircle post and control who can comment](docs/BizCircle%20Knowledgebase/create-post-comment-permissions.md) — Posts, feed, audience settings, and comment permissions.
+- [Send messages and manage requests on BizCircle](docs/BizCircle%20Knowledgebase/messaging-message-requests.md) — One-to-one and group messaging, message requests, and conversation controls.
+- [How to report content and stay safe on BizCircle](docs/BizCircle%20Knowledgebase/report-content-safety.md) — Reporting, blocking, hiding, muting, and moderation outcomes.
+- [How to send and respond to proposals on BizCircle](docs/BizCircle%20Knowledgebase/send-respond-proposals.md) — Structured proposals, counter-proposals, and rate limits.
 
 ### Observations and refinements
 
@@ -133,3 +133,10 @@ The following observations came from testing AI drafts against the quality princ
 
 - FAQs repeated details already covered in the main procedure, which bloated the page.
 - Refinement: keep FAQs only for edge cases and remove any answer that duplicates the procedure. Remove the "Quick answer" callout when it does not help search or answer generation.
+
+# Session 6 - API end point documentation 
+
+Create API end point page with prompt: 
+
+- [Create a Customer](docs/api/create%20a%20customer.mdx)
+- [Create customers in bulk](/docs/api/create-customers-in-bulk.md)
