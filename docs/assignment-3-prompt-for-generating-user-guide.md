@@ -1,4 +1,4 @@
-# Promopt for Generating BizCircle user guide
+# Promopt for generating BizCircle user guide
 
 **Role:** Senior Technical Writer and Information Architect.
 
