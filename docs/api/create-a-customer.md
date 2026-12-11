@@ -1,10 +1,24 @@
+---
+title: Create a Customer — POST /v1/customers
+description: Create one customer record in the CRM with POST /v1/customers. Returns 201 Created. Covers body fields, error codes, and duplicate handling.
+page_type: reference
+endpoint: POST /v1/customers
+scope: crm.customers.write
+stability: draft
+canonical: /reference/create-customer/
+tbc_count: 10
+---
+
 # Create a Customer
 
-Use this endpoint to create one customer record in the Customer Relationship Management (CRM) system.
+Creates one customer record. This endpoint does not update existing records; to create multiple customers in one call, use the Bulk Create Customers endpoint.
+
+**Endpoint:** `POST /v1/customers`
+**Base URL:** `https://api.acmecrm.example.com`
 
 ## Authentication
 
-Authentication uses Open Authorization (OAuth) 2.0 Client Credentials. Request an access token from the token endpoint, then send it in the `Authorization` header of every call.
+Authentication uses OAuth 2.0 Client Credentials. Request an access token from the token endpoint, then send it in the `Authorization` header of every call.
 
 **Token Request:**
 
@@ -19,11 +33,13 @@ grant_type=client_credentials&client_id=<client_id>&client_secret=<client_secret
 
 ```json
 {
-  "access_token": "eyJ...sample...", 
-  "token_type": "Bearer", 
+  "access_token": "eyJ...sample...",
+  "token_type": "Bearer",
   "expires_in": 3600
 }
 ```
+
+TODO: confirm the unit of `expires_in` and the token refresh procedure.
 
 **API Call Authorization:**
 
@@ -31,131 +47,77 @@ grant_type=client_credentials&client_id=<client_id>&client_secret=<client_secret
 Authorization: Bearer <access_token>
 ```
 
-**Required scope:** `crm.customers.write`  
-**Required role:** CRM Administrator or Sales Operations.
-
----
-
-## Request Parameters
-
-### Headers
-
-| Header | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `Authorization` | string | Yes | Bearer access token. Format: `Authorization: Bearer <access_token>` |
-| `Content-Type` | string | Yes | `application/json` |
-| `Accept` | string | Recommended | `application/json` |
-| `X-Request-Id` | string | No | Caller correlation Identifier (ID). Generated if omitted. |
-| `X-Client-Name` | string | No | Integration name, used for audit. |
-
-*Hypertext Transfer Protocol Secure (HTTPS) is required. Extensible Markup Language (XML) is not supported.*
-
-### Path Parameters
-
-This endpoint has no path parameters.
-
-### Query Parameters
-
-This endpoint has no query parameters. Supply customer fields in the JavaScript Object Notation (JSON) body.
-
-### Body Parameters
-
-| Field | Type | Required | Constraints | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `firstName` | string | Yes | 1–100 characters | Given name. |
-| `lastName` | string | Yes | 1–100 characters | Family name. |
-| `email` | string | Yes | Valid email format; max 254 characters | Primary email. Primary field for duplicate detection. |
-| `phone` | string | No | 7–20 characters; digits, `+`, spaces, hyphens or parentheses | Phone number. |
-| `companyName` | string | No | Max 150 characters | Company. |
-| `jobTitle` | string | No | Max 100 characters | Job title. |
-| `source` | string | Yes | One of: `Website`, `Referral`, `Campaign`, `Event`, `Partner`, `Other` | Record source. |
-| `externalId` | string | No | Max 64 characters | Caller identifier. May also identify integration-created records. |
-| `consentToContact` | boolean | Yes | `true` or `false` | Contact consent indicator. |
-
----
+**Required scope:** `crm.customers.write`
+**Required role:** CRM Administrator or Sales Operations
+**Rate limit:** 100 requests per minute per integration client. Rate-limited responses include `Retry-After` where applicable.
 
 ## Code Examples
 
-<Tabs>
-  <TabItem value="curl" label="Client for URLs (cURL)" default>
+=== "cURL"
 
-```bash
-curl -X POST https://api.acmecrm.example.com/v1/customers \
-  -H "Authorization: Bearer <access_token>" \
-  -H "Content-Type: application/json" \
-  -H "Accept: application/json" \
-  -d '{
-    "firstName": "Aarav",
-    "lastName": "Mehta",
-    "email": "aarav.mehta@example.com",
-    "phone": "+91 98765 43210",
-    "companyName": "Northstar Technologies",
-    "jobTitle": "Product Manager",
-    "source": "Referral",
-    "externalId": "NS-10027",
-    "consentToContact": true
-  }'
-```
+    ```bash
+    curl -X POST https://api.acmecrm.example.com/v1/customers \
+      -H "Authorization: Bearer <access_token>" \
+      -H "Content-Type: application/json" \
+      -H "Accept: application/json" \
+      -d '{
+        "firstName": "Aarav",
+        "lastName": "Mehta",
+        "email": "aarav.mehta@example.com",
+        "phone": "+91 98765 43210",
+        "companyName": "Northstar Technologies",
+        "jobTitle": "Product Manager",
+        "source": "Referral",
+        "externalId": "NS-10027",
+        "consentToContact": true
+      }'
+    ```
 
-  </TabItem>
-  <TabItem value="python" label="Python">
+=== "Python"
 
-```python
-import requests
+    ```python
+    import requests
 
-url = "https://api.acmecrm.example.com/v1/customers"
-headers = {
-    "Authorization": "Bearer <access_token>",
-    "Content-Type": "application/json"
-}
-payload = {
-    "firstName": "Aarav",
-    "lastName": "Mehta",
-    "email": "aarav.mehta@example.com",
-    "source": "Referral",
-    "consentToContact": True
-}
-
-response = requests.post(url, json=payload, headers=headers)
-```
-
-  </TabItem>
-  <TabItem value="nodejs" label="JavaScript / Node.js">
-
-```javascript
-const url = "https://api.acmecrm.example.com/v1/customers";
-const payload = {
-    firstName: "Aarav",
-    lastName: "Mehta",
-    email: "aarav.mehta@example.com",
-    source: "Referral",
-    consentToContact: true
-};
-
-const response = await fetch(url, {
-    method: "POST",
-    headers: {
+    url = "https://api.acmecrm.example.com/v1/customers"
+    headers = {
         "Authorization": "Bearer <access_token>",
         "Content-Type": "application/json"
-    },
-    body: JSON.stringify(payload)
-});
-console.log(response.status, await response.json());
-```
+    }
+    payload = {
+        "firstName": "Aarav",
+        "lastName": "Mehta",
+        "email": "aarav.mehta@example.com",
+        "source": "Referral",
+        "consentToContact": True
+    }
 
-  </TabItem>
-</Tabs>
+    response = requests.post(url, json=payload, headers=headers)
+    ```
 
----
+=== "JavaScript"
 
-## Response
+    ```javascript
+    const url = "https://api.acmecrm.example.com/v1/customers";
+    const payload = {
+        firstName: "Aarav",
+        lastName: "Mehta",
+        email: "aarav.mehta@example.com",
+        source: "Referral",
+        consentToContact: true
+    };
 
-### Success Response (`201 Created`)
+    const response = await fetch(url, {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer <access_token>",
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+    console.log(response.status, await response.json());
+    ```
 
-```http
-HTTP/1.1 201 Created
-Content-Type: application/json
-```
+**Success** (`201 Created`):
 
 ```json
 {
@@ -166,29 +128,7 @@ Content-Type: application/json
 }
 ```
 
-### Response Fields
-
-| Field | Type | Description |
-| :--- | :--- | :--- |
-| `customerId` | string | Unique Identifier (ID) of the newly created customer. |
-| `status` | string | Outcome of the request. Example value: `"created"`. |
-| `createdAt` | string | Creation time, International Organization for Standardization (ISO) 8601 Coordinated Universal Time (UTC). |
-| `email` | string | Email of the created customer. |
-
----
-
-## Errors
-
-| Hypertext Transfer Protocol (HTTP) Status | Error Code | Description | Recommended Action |
-| :--- | :--- | :--- | :--- |
-| `400` | `VALIDATION_ERROR` | Missing or invalid field. | Check the field and reason listed in `details`, correct the request and resend. Do not retry unchanged. |
-| `401` | `UNAUTHENTICATED` | Token missing, expired or invalid. | Obtain a new access token and resend. |
-| `403` | `INSUFFICIENT_PERMISSION` | Scope or role insufficient. | Confirm the token has scope `crm.customers.write` and the integration user has an allowed role. |
-| `409` | `DUPLICATE_CUSTOMER` | A customer with the same email already exists. No record is created. | Use the customer search Application Programming Interface (API) to locate and update the existing record. |
-| `429` | `RATE_LIMIT_EXCEEDED` | Rate limit exceeded. | Wait as indicated by the `Retry-After` header (where provided), then retry. |
-| `500` | `INTERNAL_ERROR` | Unexpected error. | Quote the `requestId` when raising a support query. |
-
-### Error Example
+**Failure** (`400 Bad Request`):
 
 ```json
 {
@@ -199,14 +139,77 @@ Content-Type: application/json
 }
 ```
 
----
+TODO: confirm the error body shape for `401`, `403`, `409`, `429`, and `500`. Only the `400` body is shown in the source.
 
-## Validation and Behaviour
+## Headers
 
-- **Required Fields:** `firstName`, `lastName`, `email`, `source`, and `consentToContact` must be present.
-- **Data Formats:** `email` must be syntactically valid. `source` must be one of the listed values. `consentToContact` must be a boolean.
-- **Unique Identifiers:** If `externalId` is supplied, it must be unique for the submitting integration.
-- **Duplicate Handling:** `email` is the primary matching field for duplicate detection. If a customer with the same email already exists, the API returns `409 Conflict` and does not create a record.
-- **Update Restriction:** This endpoint only creates customers. It does not update existing records.
-- **Rate Limit:** 100 requests per minute per integration client. A rate-limited response includes `Retry-After` where applicable.
-- **Logging:** Send `X-Request-Id` to correlate calls (generated if omitted) and log it, or the `requestId` returned in the response, for troubleshooting.
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `Authorization` | string | Yes | Bearer access token. Format: `Authorization: Bearer <access_token>`. |
+| `Content-Type` | string | Yes | `application/json`. |
+| `Accept` | string | Recommended | `application/json`. |
+| `X-Request-Id` | string | No | Caller correlation ID. Generated if omitted. |
+| `X-Client-Name` | string | No | Integration name, used for audit. |
+
+HTTPS is required. XML is not supported.
+
+## Path Parameters
+
+This endpoint has no path parameters.
+
+## Query Parameters
+
+This endpoint has no query parameters. Supply customer fields in the JSON body.
+
+## Body Parameters
+
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `firstName` | string | Yes | Given name. 1–100 characters. |
+| `lastName` | string | Yes | Family name. 1–100 characters. |
+| `email` | string | Yes | Primary email and primary field for duplicate detection. Valid email format; max 254 characters. |
+| `phone` | string | No | Phone number. 7–20 characters; digits, `+`, spaces, hyphens, or parentheses. |
+| `companyName` | string | No | Company. Max 150 characters. |
+| `jobTitle` | string | No | Job title. Max 100 characters. |
+| `source` | string | Yes | Record source. Possible values: `Website`, `Referral`, `Campaign`, `Event`, `Partner`, `Other`. |
+| `externalId` | string | No | Caller identifier. May also identify integration-created records. When supplied, must be unique for the submitting integration. Max 64 characters. |
+| `consentToContact` | boolean | Yes | Contact consent indicator. `true` or `false`. TODO: confirm how the CRM uses this flag. |
+
+TODO: confirm the maximum request body size for this endpoint.
+TODO: confirm the error status and code returned when `externalId` is not unique.
+TODO: confirm whether `email` duplicate detection is case-sensitive.
+
+## Response Parameters
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `customerId` | string | Unique ID of the newly created customer. |
+| `status` | string | Outcome of the request. Example value: `"created"`. TODO: confirm the full list of possible values. |
+| `createdAt` | string | Creation time, ISO 8601 UTC. |
+| `email` | string | Email of the created customer. |
+
+## Errors
+
+| HTTP Status | Error Code | Cause | Remediation |
+| :--- | :--- | :--- | :--- |
+| `400` | `VALIDATION_ERROR` | Missing or invalid field. | Check the field and reason listed in `details`, correct the request, and resend. Do not retry unchanged. |
+| `401` | `UNAUTHENTICATED` | Token missing, expired, or invalid. | Obtain a new access token and resend. |
+| `403` | `INSUFFICIENT_PERMISSION` | Scope or role insufficient. | Confirm the token has scope `crm.customers.write` and the integration user has an allowed role. |
+| `409` | `DUPLICATE_CUSTOMER` | A customer with the same email already exists. No record is created. | Use the customer search API to locate and update the existing record. TODO: confirm the customer search API endpoint. |
+| `429` | `RATE_LIMIT_EXCEEDED` | Rate limit exceeded. | Wait as indicated by the `Retry-After` header (where provided), then retry. |
+| `500` | `INTERNAL_ERROR` | Unexpected error. | Quote the `requestId` when raising a support query. TODO: confirm retry guidance for `500`. |
+
+## Open Questions
+
+| # | Item | Owner |
+| :--- | :--- | :--- |
+| 1 | Unit of `expires_in` and token refresh procedure | Identity team |
+| 2 | How the CRM uses `consentToContact` | CRM product |
+| 3 | Maximum request body size | API platform |
+| 4 | Error status and code when `externalId` is not unique | API platform |
+| 5 | Whether email duplicate detection is case-sensitive | CRM product |
+| 6 | Full list of `status` values | CRM product |
+| 7 | Error body shape for `401`, `403`, `409`, `429`, `500` | API platform |
+| 8 | Customer search API endpoint (referenced in `409` remediation) | API platform |
+| 9 | Retry guidance for `500` | API platform |
+| 10 | Per-value meanings for `source` enum (source provides none) | CRM product |

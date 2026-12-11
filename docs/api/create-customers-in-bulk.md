@@ -1,14 +1,26 @@
-# Create customers in bulk
-
-`POST` `/v1/customers/bulk`
-
-Use this endpoint to create multiple customer records in one request (up to 500). Use it for imports or batch uploads.
-
 ---
+title: Bulk Create Customers — POST /v1/customers/bulk
+description: Create up to 500 customer records in one request with POST /v1/customers/bulk. Covers continueOnError, validateOnly, per-record results, and batch error codes.
+page_type: reference
+endpoint: POST /v1/customers/bulk
+scope: crm.customers.bulk.write
+stability: draft
+canonical: /reference/bulk-create-customers/
+---
+
+# Bulk Create Customers
+
+Creates up to 500 customer records in a single request. Use it for imports or batch uploads; to create one record, use Create a Customer.
+
+**Endpoint:** `POST /v1/customers/bulk`
+**Base URL:** `https://api.acmecrm.example.com`
+
+!!! warning
+    The endpoint returns `200 OK` even when some records fail. Check `status` and the per-record `results` array before treating the batch as successful.
 
 ## Authentication
 
-Authentication uses Open Authorization (OAuth) 2.0 Client Credentials. Request an access token from the token endpoint, then send it in the `Authorization` header of every call.
+Authentication uses OAuth 2.0 Client Credentials. Request an access token from the token endpoint, then send it in the `Authorization` header of every call.
 
 **Token request:**
 
@@ -23,8 +35,8 @@ grant_type=client_credentials&client_id=<client_id>&client_secret=<client_secret
 
 ```json
 {
-  "access_token": "eyJ...sample...", 
-  "token_type": "Bearer", 
+  "access_token": "eyJ...sample...",
+  "token_type": "Bearer",
   "expires_in": 3600
 }
 ```
@@ -35,58 +47,13 @@ grant_type=client_credentials&client_id=<client_id>&client_secret=<client_secret
 Authorization: Bearer <access_token>
 ```
 
-**Required scope:** `crm.customers.bulk.write`  
-**Required role:** Customer Relationship Management (CRM) Administrator or Sales Operations.
+**Required scope:** `crm.customers.bulk.write`
+**Required role:** CRM Administrator or Sales Operations
+**Rate limit:** 10 requests per minute per integration client. Rate-limited responses include `Retry-After` where applicable.
 
----
+## Code Examples
 
-## Request parameters
-
-### Headers
-
-| Header | Type | Required | Description |
-| :--- | :--- | :--- | :--- |
-| `Authorization` | string | Yes | Bearer access token. Format: `Authorization: Bearer <access_token>` |
-| `Content-Type` | string | Yes | `application/json` |
-| `Accept` | string | Recommended | `application/json` |
-| `X-Request-Id` | string | No | Caller correlation Identifier (ID). Generated if omitted. |
-| `X-Client-Name` | string | No | Integration name, used for audit. |
-
-*Hypertext Transfer Protocol Secure (HTTPS) is required. Extensible Markup Language (XML) is not supported.*
-
-### Path parameters
-
-This endpoint has no path parameters.
-
-### Query parameters
-
-| Parameter | Type | Required | Default | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `validateOnly` | boolean | No | `false` | If `true`, validates the data and returns validation results without creating records. |
-| `continueOnError` | boolean | No | `true` | If `true`, valid items are processed and invalid items are reported individually. If `false`, processing stops at the first validation failure. |
-
-### Body parameters
-
-The body is an object containing a `customers` array. Each array item follows the Customer data model.
-
-| Field | Type | Required | Constraints | Description |
-| :--- | :--- | :--- | :--- | :--- |
-| `customers` | array | Yes | At least 1 and at most 500 items | List of Customer objects to create. |
-| `customers[].firstName` | string | Yes | 1–100 characters | Given name. |
-| `customers[].lastName` | string | Yes | 1–100 characters | Family name. |
-| `customers[].email` | string | Yes | Valid email format; max 254 characters | Primary email. Primary field for duplicate detection. |
-| `customers[].phone` | string | No | 7–20 characters; digits, `+`, spaces, hyphens or parentheses | Phone number. |
-| `customers[].companyName` | string | No | Max 150 characters | Company. |
-| `customers[].jobTitle` | string | No | Max 100 characters | Job title. |
-| `customers[].source` | string | Yes | One of: `Website`, `Referral`, `Campaign`, `Event`, `Partner`, `Other` | Record source. |
-| `customers[].externalId` | string | No | Max 64 characters | Caller identifier. May also identify integration-created records. |
-| `customers[].consentToContact` | boolean | Yes | `true` or `false` | Contact consent indicator. |
-
----
-
-## Code examples
-
-=== "Client for URLs (cURL)"
+=== "cURL"
 
     ```bash
     curl -X POST "https://api.acmecrm.example.com/v1/customers/bulk?continueOnError=true" \
@@ -133,10 +100,10 @@ The body is an object containing a `customers` array. Each array item follows th
     payload = {
         "customers": [
             {
-                "firstName": "Mira", 
-                "lastName": "Rao", 
+                "firstName": "Mira",
+                "lastName": "Rao",
                 "email": "mira.rao@example.com",
-                "source": "Event", 
+                "source": "Event",
                 "consentToContact": False
             }
         ]
@@ -145,17 +112,17 @@ The body is an object containing a `customers` array. Each array item follows th
     response = requests.post(url, params=params, json=payload, headers=headers)
     ```
 
-=== "JavaScript / Node.js"
+=== "JavaScript"
 
     ```javascript
     const url = "https://api.acmecrm.example.com/v1/customers/bulk?continueOnError=true";
     const payload = {
       customers: [
-        { 
-          firstName: "Mira", 
-          lastName: "Rao", 
+        {
+          firstName: "Mira",
+          lastName: "Rao",
           email: "mira.rao@example.com",
-          source: "Event", 
+          source: "Event",
           consentToContact: false
         }
       ]
@@ -172,15 +139,7 @@ The body is an object containing a `customers` array. Each array item follows th
     console.log(response.status, await response.json());
     ```
 
----
-
-## Response
-
-### Success response (`200 OK`)
-
-A `200 OK` status is returned when the batch is processed, even if some records fail. You must check the per-record results.
-
-**Example: All records created successfully**
+**Success** (`200 OK`, all records created):
 
 ```json
 {
@@ -196,7 +155,7 @@ A `200 OK` status is returned when the batch is processed, even if some records 
 }
 ```
 
-**Example: Partial failure (some records rejected)**
+**Partial failure** (`200 OK`, some records rejected):
 
 ```json
 {
@@ -213,63 +172,74 @@ A `200 OK` status is returned when the batch is processed, even if some records 
 }
 ```
 
-### Response fields
+## Headers
+
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `Authorization` | string | Yes | Bearer access token. Format: `Authorization: Bearer <access_token>`. |
+| `Content-Type` | string | Yes | `application/json`. |
+| `Accept` | string | Recommended | `application/json`. |
+| `X-Request-Id` | string | No | Caller correlation ID. Generated if omitted. |
+| `X-Client-Name` | string | No | Integration name, used for audit. |
+
+HTTPS is required. XML is not supported.
+
+## Path Parameters
+
+This endpoint has no path parameters.
+
+## Query Parameters
+
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `validateOnly` | boolean | No | If `true`, validates the data and returns validation results without creating records. The default value is `false`. |
+| `continueOnError` | boolean | No | If `true`, valid items are processed and invalid items are reported individually. If `false`, processing stops at the first validation failure. The default value is `true`. |
+
+## Body Parameters
+
+The body is an object containing a `customers` array. Each item follows the Customer data model. Within a batch, duplicate emails are detected and the later occurrence is rejected; existing CRM records are not updated by this endpoint.
+
+| Field | Type | Required | Description |
+| :--- | :--- | :--- | :--- |
+| `customers` | array | Yes | List of customer objects to create. At least 1 and at most 500 items. |
+| `customers[].firstName` | string | Yes | Given name. 1–100 characters. |
+| `customers[].lastName` | string | Yes | Family name. 1–100 characters. |
+| `customers[].email` | string | Yes | Primary email and primary field for duplicate detection. Valid email format; max 254 characters. |
+| `customers[].phone` | string | No | Phone number. 7–20 characters; digits, `+`, spaces, hyphens, or parentheses. |
+| `customers[].companyName` | string | No | Company. Max 150 characters. |
+| `customers[].jobTitle` | string | No | Job title. Max 100 characters. |
+| `customers[].source` | string | Yes | Record source. Possible values: `Website`, `Referral`, `Campaign`, `Event`, `Partner`, `Other`. |
+| `customers[].externalId` | string | No | Caller identifier. May also identify integration-created records. Max 64 characters. |
+| `customers[].consentToContact` | boolean | Yes | Contact consent indicator. `true` or `false`. |
+
+## Response Parameters
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
-| `batchId` | string | Identifier (ID) of the batch. |
+| `batchId` | string | ID of the batch. |
 | `status` | string | Batch outcome. Values shown in the contract: `completed`, `completed_with_errors`. |
 | `totalRecords` | integer | Number of records submitted. |
 | `created` | integer | Number of records created. |
 | `failed` | integer | Number of records that failed. |
 | `results` | array | One result per submitted array index. |
-| `results[].index` | integer | Position of the record in the submitted customers array. |
+| `results[].index` | integer | Position of the record in the submitted `customers` array. |
 | `results[].status` | string | `created` or `failed`. |
-| `results[].customerId` | string | Identifier (ID) of the created customer (present when status is created). |
-| `results[].error` | string | Error code (present when status is failed), e.g., `VALIDATION_ERROR`. |
-| `results[].message` | string | Human-readable reason (present when status is failed), e.g., `"Invalid email."` |
+| `results[].customerId` | string | ID of the created customer. Present when `status` is `created`. |
+| `results[].error` | string | Error code. Present when `status` is `failed`. Example value: `VALIDATION_ERROR`. |
+| `results[].message` | string | Human-readable reason. Present when `status` is `failed`. Example value: `"Invalid email."`. |
 
----
+!!! note
+    Ordering across separate bulk requests is not guaranteed. The API version is v1 (in the path).
 
 ## Errors
 
-These are request-level errors. Problems with individual records are reported inside `results` (see Response section) with a `200 OK`.
+These are request-level errors. Per-record failures are reported inside `results` with a `200 OK` and are not listed here.
 
-| Hypertext Transfer Protocol (HTTP) status | Error code | Description | Recommended action |
+| HTTP Status | Error Code | Cause | Remediation |
 | :--- | :--- | :--- | :--- |
-| `400` | `BULK_VALIDATION_ERROR` | Invalid batch structure or batch-level field. | Fix the batch structure (for example, a non-empty customers array) and resend. Do not retry unchanged. |
-| `401` | `UNAUTHENTICATED` | Token missing, expired or invalid. | Obtain a new access token and resend. |
+| `400` | `BULK_VALIDATION_ERROR` | Invalid batch structure or batch-level field. | Fix the batch structure, for example by sending a non-empty `customers` array, and resend. Do not retry unchanged. |
+| `401` | `UNAUTHENTICATED` | Token missing, expired, or invalid. | Obtain a new access token and resend. |
 | `403` | `INSUFFICIENT_PERMISSION` | Scope or role insufficient. | Confirm the token has scope `crm.customers.bulk.write` and the integration user has an allowed role. |
 | `413` | `PAYLOAD_TOO_LARGE` | Payload exceeds permitted size. | Reduce the payload size. |
 | `429` | `RATE_LIMIT_EXCEEDED` | Rate limit exceeded. | Wait as indicated by the `Retry-After` header (where provided), then retry. |
 | `500` | `INTERNAL_ERROR` | Unexpected error. | Quote the `requestId` when raising a support query. |
-
-### Error example
-
-The example below shows the per-record failure format from the contract.
-
-```json
-{
-  "index": 1, 
-  "status": "failed", 
-  "error": "VALIDATION_ERROR", 
-  "message": "Invalid email."
-}
-```
-
----
-
-## Validation and behaviour
-
-- **Batch structure:** The `customers` array must contain at least one record.
-- **Validation rules:** Each item is validated with the same Customer data model rules as the single customer endpoint.
-- **Duplicate handling:** Duplicates within the same batch are detected by `email`. The later occurrence is rejected. Existing Customer Relationship Management (CRM) records are not updated by this endpoint.
-- **Results:** A result is returned for every submitted array index.
-- **Error handling (`continueOnError`):** 
-  - With `continueOnError=true`, valid items are processed and invalid items are reported individually.
-  - With `continueOnError=false`, processing stops at the first validation failure.
-- **Validation only (`validateOnly`):** If `validateOnly=true`, the endpoint returns validation results and does not create records.
-- **Batch size:** Maximum 500 customers per request.
-- **Rate limit:** 10 requests per minute per integration client. A rate-limited response includes `Retry-After` where applicable.
-- **Concurrency:** Ordering across separate bulk requests is not guaranteed. The Application Programming Interface (API) version is v1 (in the path).
-- **Logging:** Log `X-Request-Id` (or the response `requestId`) and the `batchId` for troubleshooting.
